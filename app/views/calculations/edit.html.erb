@@ -1,0 +1,99 @@
+<h2>記録を編集</h2>
+<%= form_with model: @calculation, local: true do |f| %>
+    <%= f.label :date %>
+    <%= f.date_field :date %>
+
+    <%= f.label :amount %>
+    <%= f.number_field :amount %>
+
+    <%= f.label :calculation_type, "種別" %>
+    <%= f.select :calculation_type, [["収入", "income"], ["支出", "expense"]] %>
+
+    <%= f.label :category_id, "カテゴリ" %>
+    <%= f.collection_select :category_id, Category.all, :id, :name, prompt: "選択してください" %>
+
+    <%= f.label :note %>
+    <%= f.text_area :note %>
+    
+    <%= f.submit "更新する" %>
+<% end %>
+
+<style>
+  body {
+    background-color: #e6f5e5;
+    font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    text-align: center;
+    color: #333;
+  }
+
+  .title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #006400;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 20px;
+    color: #2f4f4f;
+    margin-bottom: 30px;
+  }
+
+  .form-card {
+    background: #ffffff;
+    display: inline-block;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    width: 90%;
+    text-align: left;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+
+  .submit-button {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 24px;
+    background: linear-gradient(to right, #81d4a3, #58caa0);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .submit-button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #006400;
+    text-decoration: underline;
+  }
+</style>

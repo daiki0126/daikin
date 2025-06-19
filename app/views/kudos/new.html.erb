@@ -1,0 +1,84 @@
+
+<h1>MoNeMa</h1>
+<%= form_with model: @kudo, local: true, html: { multipart: true } do |f| %>
+<h3>記録改善に表示する画像</h3>
+  <%= f.label :main_image %>
+  <%= f.file_field :main_image %>
+
+  <h3>記録改善に表示する原因画像</h3>
+  <%= f.label :cause_image %>
+  <%= f.file_field :cause_image %>
+
+  <%= f.submit "完了", class: "submit-btn" %>
+<% end %>
+
+<style>
+  body {
+    background-color: #e6f5e5;
+    font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+    color: #2f4f4f;
+    margin: 0;
+    padding: 40px 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #006400;
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  form {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    margin-bottom: 20px;
+  }
+
+  input[type="submit"] {
+    width: 100%;
+    background: linear-gradient(to right, #a8e6a3, #81d4a3);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    padding: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+  }
+
+  input[type="submit"]:hover {
+    background: linear-gradient(to right, #81d4a3, #5ecb87);
+    transform: scale(1.05);
+  }
+
+  a {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    color: #006400;
+    font-size: 14px;
+    text-decoration: underline;
+  }
+</style>
+
+<%= link_to "一覧に戻る", root_path %>

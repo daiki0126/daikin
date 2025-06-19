@@ -1,0 +1,95 @@
+
+
+<h1>記録一覧</h1>
+
+<%= link_to "記録調査", new_kudo_path %>
+<div class="kudos-container">
+  <% @kudos.each do |t| %>
+  <% end %>
+</div>
+
+<style>
+  body {
+    background-color: #e6f5e5;
+    font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 40px 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #006400;
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  .kudo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .kudo-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .kudo-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .kudo-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+  }
+
+  .detail-button {
+    display: inline-block;
+    background: linear-gradient(to right, #a8e6a3, #81d4a3);
+    color: white;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 24px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .detail-button:hover {
+    background: linear-gradient(to right, #81d4a3, #5ecb87);
+    transform: scale(1.05);
+  }
+
+  .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 40px;
+    font-size: 14px;
+    color: #006400;
+    text-decoration: underline;
+  }
+</style>
+
+<div class="kudo-grid">
+  <% @kudos.each do |kudo| %>
+    <div class="kudo-card">
+     <%= image_tag kudo.main_image if kudo.main_image.attached? %>
+      <br>
+      <%= link_to "原因詳細", kudo_path(kudo), class: "detail-button" %>
+    </div>
+  <% end %>
+</div>
+
+
+
+<%= link_to "一覧に戻る", root_path %>

@@ -1,0 +1,99 @@
+<h2>新規記録を追加</h2>
+<%= form_with model: @calculation, local: true do |f| %>
+    <%= f.label :date %>
+    <%= f.date_field :date %>
+    <%= f.label :amount %>
+    <%= f.number_field :amount %>
+    <%= f.label :calculation_type, "種別" %>
+    <%= f.select :calculation_type, [["収入", "income"], ["支出", "expense"]] %>
+    <%= f.label :category_id, "カテゴリ" %>
+    <%= f.collection_select :category_id, Category.all, :id, :name, prompt: "選択してください" %>
+    <%= f.label :note %>
+    <%= f.text_area :note %>
+    <%= f.label :reward, "今月のご褒美" %>
+    <%= f.text_field :reward, placeholder: "例: スイーツ、ゲーム、映画など" %>
+    <%= f.submit "登録" %>
+    
+    
+<% end %>
+
+<style>
+  body {
+    background-color: #e6f5e5;
+    font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+    color: #2f4f4f;
+    margin: 0;
+    padding: 40px 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #006400;
+    margin-bottom: 30px;
+    font-size: 28px;
+  }
+
+  form {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #444;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+
+  .form-actions {
+    text-align: center;
+    margin-top: 25px;
+  }
+
+  input[type="submit"] {
+    background: linear-gradient(to right, #a8e6a3, #81d4a3);
+    color: #fff;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  input[type="submit"]:hover {
+    background: linear-gradient(to right, #81d4a3, #5ecb87);
+    transform: scale(1.05);
+  }
+
+  a {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    color: #006400;
+    text-decoration: underline;
+    font-size: 14px;
+  }
+</style>
+
+
+<%= link_to "一覧に戻る", root_path %>

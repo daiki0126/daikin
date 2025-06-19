@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #e6f5e5; /* 柔らかい背景色 */
+      color: #2f4f4f;
+      font-family: 'Segoe UI',  'Hiragino Sans', sans-serif;
+      margin: 0;
+      padding-bottom: 100px;
+    }
+
+    .header {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 48px;
+      font-weight: 700;
+      color:  #006400;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+  text-align: center;
+  font-size: 18px;
+  color: #2f4f4f;
+  margin-bottom: 40px;
+}
+
+    .main-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 40px auto 20px;
+      padding: 0 20px;
+    }
+
+     .main-image img {
+      width: 100%;
+      max-width: 250px; 
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      display: block;
+      margin-bottom: 30px;
+      
+    }
+
+
+   
+    @media (min-width: 600px) {
+      .menu {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .menu a {
+        margin: 10px;
+      }
+    }
+
+    .footer-menu {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 30px 0 40px;
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .footer-menu a {
+      font-size: 18px;
+     background: linear-gradient(to right, #a8e6a3, #81d4a3);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    }
+
+  
+
+    .footer-menu a:hover {
+      background: linear-gradient(to right, #81d4a3, #5ecb87);
+      transform: scale(1.05);
+    }
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 600px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+}
+
+.grid-button {
+  background: #d1f5d3;
+  border: 2px solid #a8e6a3;
+  border-radius: 15px;
+  padding: 25px 20px;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.grid-button:hover {
+  background-color: #c1edc3;
+  transform: translateY(-3px);
+}
+
+.grid-button .title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #006400;
+}
+
+.grid-button .subtitle {
+  font-size: 14px;
+  color: #555;
+}
+
+.grid-button .arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  font-size: 20px;
+  color: #006400;
+}
+
+html, body {
+  height: 100vh;            
+  margin: 0;
+  padding: 0;
+  overflow: hidden;         
+  background-color: #e6f5e5;
+  font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+}
+
+.main-container {
+  display: flex;                
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;                   
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+<body>
+  <div class="main-container">
+<div>
+  <div class="header">MoNeMa</div>
+  <div class="subtitle">Money management</div>
+<div class="main-image">
+<img src="/images/budget.jpg" alt="中央画像" width="250" height="200" class="main-img" />
+</div>
+
+   
+  
+<div class="footer-menu">
+<%= link_to "📝記録", new_calculation_path %>
+<%= link_to "📋記録一覧", calculations_path %>
+<%= link_to "🔍記録調査", new_kudo_path %>
+<%= link_to "👥記録改善", kudos_path %>
+
+ </div>
+</body>
+</html>
