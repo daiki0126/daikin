@@ -68,5 +68,5 @@ gem 'cloudinary'
 gem 'activestorage-cloudinary-service'
 
 group :production do
-  gem "pg", "~> 1.4"
+  gem "pg", "~> 1.6"
 end
